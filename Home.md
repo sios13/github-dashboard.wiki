@@ -1,5 +1,7 @@
 Welcome to the so222et-examination wiki!
 
+# Architecture
+
 [[/images/design.png]]
 
 ## Klient
@@ -10,7 +12,9 @@ Amazon Web Services. ”Serverless”. Lambda-funktioner.
 
 ## Notifikationer
 Med Lambda-funktionerna i AWS kan man skicka meddelanden till Slack och Messenger.
+
 Slack: https://aws.amazon.com/blogs/aws/new-slack-integration-blueprints-for-aws-lambda/
+
 Messenger: https://aws.amazon.com/blogs/compute/create-and-deploy-a-chat-bot-to-aws-lambda-in-five-minutes/
 
 ## Github
