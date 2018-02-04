@@ -24,6 +24,11 @@ Amazon Web Services. ”Serverless”. Lambda-funktioner.
 
 (12) En webhook från Github, goto (5)
 
+## Persistent data
+DynamoDB används för att spara och läsa persistent data. DynamoDB är en tjänst som tillhandahålls av Amazon och fungerar bra tillsammans med Lambda-funktioner.
+
+DynamoDB är en databas av typen NoSQL, dokumentdatabas.
+
 ## Notifikationer
 Slack: https://aws.amazon.com/blogs/aws/new-slack-integration-blueprints-for-aws-lambda/
 
