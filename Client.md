@@ -1,3 +1,3 @@
 # Client
 
-[[/images/design-client.png]]
+[[/images/design-client2.png]]

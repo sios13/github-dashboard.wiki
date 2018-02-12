@@ -2,7 +2,7 @@
 
 Amazon Web Services. ”Serverless”. Lambda-funktioner.
 
-[[/images/design-server.png]]
+[[/images/design-server2.png]]
 
 (1) En användare använder klienten
 
