@@ -46,7 +46,7 @@ För att kunna skicka notifikationer planerar jag spara användarnamn, organisat
 Eftersom servern kommer fungera som ett API anser jag att det skulle passa bra att skapa en ”single page application” (SPA) istället för en “multi page application” (MPA). Webbapplikationen kan då kommunicera med APIet och anpassa sitt innehåll efter de JSON-filer som kommer att tillhandahållas av servern. Vid val av ramverk resonerade jag på följande sätt.
 
 ### Angular
-&plus; 
+&plus; Robust och utvecklas av Google
 
 &minus; relativt hög inlärningskurva  
 &minus; är ett ramverk som är bättre lämpat för större/full-stack applikationer
@@ -55,7 +55,7 @@ Eftersom servern kommer fungera som ett API anser jag att det skulle passa bra a
 &plus; relativt enkelt att komma igång  
 &plus; bra för att skapa användargränssnitt (fungerar som ett bibliotek)
 
-&minus; 
+&minus; Inte lika stort community som Angular
 
 Jag har valt att använda React eftersom det är enkelt att komma igång och eftersom React verkar mer lämpat för applikationen som ska skapas.
 
@@ -67,13 +67,14 @@ Webbapplikationen kommer att ha flera olika typer av flöden. Jag har identifier
 ### Autentisering
 För att kunna läsa en användares organisationer från GitHub måste användaren autentisera sig mot GitHub och få en access token. Flödet för hur detta planeras gå till beskrivs i bilden nedan.
 
+[[/images/authenticate2.png]]
 
 ### Hämta organisationer (huvudflöde)
 När autentiseringen har skett kan en användare använda sin access_token för att hämta sina organisationer. Bilden nedan visar flödet för hur detta är tänkt att gå till. Samma flöde som visas i bilden kan även användas för att hämta annan information från Github, inte bara organisationer.
 
-
+[[/images/flow.png]]
 
 ### Notifikationer (Webhooks, WebSocket)
 Följande bild visar två flöden. Röd färg visar flödet för att spara notifikationsinställningar och blå färg visar flödet för hur Webhooks används för att skicka notifikationer till klient, messenger och slack.
 
-
+[[/images/notifications2.png]]
