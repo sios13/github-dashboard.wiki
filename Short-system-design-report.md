@@ -107,4 +107,6 @@ Följande bild visar två flöden. Röd färg visar flödet för att spara notif
 #### Uppdatering 13-03-2018
 Efter att applikationen har implementerats ser flöden för notifikationer i stort sett likadant ut. Den stora skillnaden är att notifikationer nu sköts av Amazon Web Services genom email (Simple Email Service), istället för Messenger/Slack. Nedan följer en uppdaterad bild.
 
+Sedan sist har jag också gjort förändring i hur WebSockets hanteras. Lambda-funktioner har inget stöd för WebSockets, istället skapade jag en egen socket-server som jag kör på en egen port.
+
 [[/images/notifications3.png]]
