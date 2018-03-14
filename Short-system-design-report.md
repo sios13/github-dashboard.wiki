@@ -30,14 +30,14 @@ Jag har valt att använda mig av arkitekturen Serverless. Jag ser applikationen 
 ## Server
 På servern kommer jag att skapa funktioner som görs synliga utåt av ett API. Det finns flera tjänster som tillhandahåller tjänsten att bygga serverless-funktioner.
 
-### Amazon Web Services
+#### Amazon Web Services
 &plus; har stöd för javascript, nodejs
 &plus; är inte i ”beta”
 &plus; erbjuder databas
 
 &minus; man kan inte installera dependencies genom npm (manuell uppladdning av zip-filer istället)
 
-### Google Cloud Functions
+#### Google Cloud Functions
 &plus; har stöd för javascript, nodejs
 &plus; kan installera dependencies genom npm
 &plus; erbjuder databas
@@ -52,18 +52,18 @@ Eftersom servern kommer fungera som ett API anser jag att det skulle passa bra a
 
 Vid val av klientramverk resonerade jag på följande sätt.
 
-### Inget ramverk
+#### Inget ramverk
 &plus; ingen onödig overhead
 
 &minus; ingen automatisk omrendering
 
-### Angular
+#### Angular
 &plus; Robust och utvecklas av Google
 
 &minus; relativt hög inlärningskurva
 &minus; är ett ramverk som är bättre lämpat för större/full-stack applikationer
 
-### React
+#### React
 &plus; relativt enkelt att komma igång
 &plus; bra för att skapa användargränssnitt (fungerar som ett bibliotek)
 &plus; kraftfull renderingsfunktion
@@ -77,34 +77,34 @@ Jag har valt att använda React. Jämfört med Angular verkar React bättre anpa
 Webbapplikationen kommer att ha flera olika typer av flöden. Jag har identifierat tre typer av flöden som jag presenterar nedan.
 
 
-### Autentisering
+#### Autentisering
 För att kunna läsa en användares organisationer från GitHub måste användaren autentisera sig mot GitHub och få en access token. Flödet för hur detta planeras gå till beskrivs i bilden nedan.
 
 [[/images/authenticate2.png]]
 
-#### Uppdatering 13-03-2018
+##### Uppdatering 13-03-2018
 Efter att ha implementerat applikationen kan jag konstatera att flödet för att autentisera ser i stort sett likadant ut. Nedan följer en uppdaterad bild.
 
 [[/images/authenticate3.png]]
 
-### Huvudflöde
+#### Huvudflöde
 När autentiseringen har skett kan en användare använda sin access_token för att hämta sina organisationer. Bilden nedan visar flödet för hur detta är tänkt att gå till. Samma flöde som visas i bilden kan även användas för att hämta annan information från Github, inte bara organisationer.
 
 [[/images/flow.png]]
 
-#### Uppdatering 13-03-2018
+##### Uppdatering 13-03-2018
 Under utvecklingen av applikationen valde jag att inte låta klienten prata med Github genom servern, istället pratar klienten direkt med Github. Jag valde att göra denna förändring eftersom (1) det minskar fördröjningen som det innebär när servern är en mellanhand och (2) det minskar kostnaden för servern. Med denna förändring blir alltså klienten lite “smartare” och servern lite “dummare”.
 
 Se uppdaterad bild nedan. Notera också att bilden är mer generell och beskriver de flesta “huvudflöden” som finns i applikationen, jämfört med föregående bild som enbart beskriver att hämta organisationer.
 
 [[/images/flow2.png]]
 
-### Notifikationer (Webhooks, WebSocket)
+#### Notifikationer (Webhooks, WebSocket)
 Följande bild visar två flöden. Röd färg visar flödet för att spara notifikationsinställningar och blå färg visar flödet för hur Webhooks används för att skicka notifikationer till klient, messenger och slack.
 
 [[/images/notifications2.png]]
 
-#### Uppdatering 13-03-2018
+##### Uppdatering 13-03-2018
 Efter att applikationen har implementerats ser flöden för notifikationer i stort sett likadant ut. Den stora skillnaden är att notifikationer nu sköts av Amazon Web Services genom email (Simple Email Service), istället för Messenger/Slack. Nedan följer en uppdaterad bild.
 
 Sedan sist har jag också gjort förändring i hur WebSockets hanteras. Lambda-funktioner har inget stöd för WebSockets, istället skapade jag en egen socket-server som jag kör på en egen port.
