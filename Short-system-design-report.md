@@ -9,17 +9,17 @@ I den här rapporten ska jag presentera min system design för att skapa en webb
 ## Arkitektur
 I mitt val av arkitektur för att skapa denna webbapplikation övervägde jag några alternativ.
 
-### Flerlagerstruktur
+#### Flerlagerstruktur
 &plus; tydlig uppdelning mellan logik och presentation
 
 &minus; komplexitet
 
-### Micro services
+#### Micro services
 &plus; när en micro service inte fungerar kan webbplatsen fortfarande fungera som vanligt
 
 &minus; kan vara långsamt (fördröjning när micro services ska prata med varandra)
 
-### Serverless
+#### Serverless
 &plus; enkelt att komma igång och behöver inte hantera serverinställningar
 &plus; relativt billigt (betala bara för tiden som en funktion körs)
 
